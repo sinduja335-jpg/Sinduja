@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINDUJA M R | B.E. Electronics & Instrumentation Engineering</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfeff',
+                            100: '#cffafe',
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                            900: '#164e63',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle circuit grid pattern for hero background */
+        .circuit-bg {
+            background-image: radial-gradient(rgba(6, 182, 212, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dark .circuit-bg {
+            background-image: radial-gradient(rgba(34, 211, 238, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Print styles for clean resume printout */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; }
+            .print-shadow-none { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-cyan-500 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Action completed</span>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-white font-bold font-mono text-sm shadow-sm group-hover:scale-105 transition-transform">
+                    SM
+                </div>
+                <span class="font-bold tracking-tight text-slate-900 dark:text-white text-base sm:text-lg">
+                    SINDUJA <span class="text-cyan-600 dark:text-cyan-400">M R</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">About & Skills</a>
+                <a href="#marklist" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Academic Marklist</a>
+                <a href="#activities" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Activities & Projects</a>
+                <a href="#connect" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Connect</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <button onclick="shareProfile()" title="Copy Profile Link" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-share-nodes text-cyan-600 dark:text-cyan-400"></i>
+                    <span class="hidden sm:inline font-medium">Share</span>
+                </button>
+                <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+                <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-cyan-500 text-white dark:text-slate-950 font-semibold text-xs hover:opacity-90 transition-opacity shadow-sm">
+                    <i class="fa-solid fa-print"></i> Print / PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero / Profile Header -->
+    <section class="relative overflow-hidden circuit-bg border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+            <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12">
+                
+                <!-- Monogram Avatar Badge -->
+                <div class="relative shrink-0">
+                    <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-tr from-slate-900 via-cyan-900 to-emerald-700 p-1 shadow-xl">
+                        <div class="w-full h-full rounded-[20px] bg-slate-900 flex flex-col items-center justify-center relative overflow-hidden">
+                            <span class="font-mono text-3xl sm:text-4xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">
+                                SM
+                            </span>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mt-1">
+                                B.E. EIE
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Live Status Pill -->
+                    <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center gap-1.5 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>2nd Year Student</span>
+                    </div>
+                </div>
+
+                <!-- Main Profile Details -->
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-medium mb-4">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Electronics & Instrumentation Engineering</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+                        SINDUJA M R
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-medium mb-2">
+                        2nd Year B.E. Electronics and Instrumentation Engineering
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 flex items-center justify-center lg:justify-start gap-2 mb-6">
+                        <i class="fa-solid fa-building-columns text-cyan-600 dark:text-cyan-400"></i>
+                        <span>Sri Sai Ram Engineering College, Chennai</span>
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Passionate instrumentation and electronics undergraduate exploring embedded systems, industrial sensors, control automation, and real-world engineering problem solving. Actively involved in technical communities, sustainable development initiatives, and hands-on prototyping.
+                    </p>
+
+                    <!-- Direct Social & Profile Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 no-print">
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/sinduja-m-r-a56669389?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-linkedin text-lg"></i>
+                            <span>LinkedIn Profile</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/sinduja_._.103/" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                            <span>@sinduja_._.103</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-75"></i>
+                        </a>
+
+                        <!-- Quick Share / Copy Link -->
+                        <button onclick="shareProfile()" 
+                                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-cyan-500 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 font-semibold text-sm shadow-sm transition-all">
+                            <i class="fa-solid fa-link text-cyan-600 dark:text-cyan-400"></i>
+                            <span>Copy Profile Link</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- Section 1: About, Education & Technical Focus -->
+        <section id="about" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Education & Core Focus</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Academic background and engineering domains</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- College Card -->
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm print-shadow-none">
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold">Undergraduate Degree</span>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-1">
+                                Bachelor of Engineering (B.E.)
+                            </h3>
+                            <p class="text-base font-medium text-slate-700 dark:text-slate-300">
+                                Electronics and Instrumentation Engineering (EIE)
+                            </p>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold border border-emerald-500/20">
+                            2024 – 2028 (2nd Year)
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 mb-5 pb-5 border-b border-slate-100 dark:border-slate-800">
+                        <i class="fa-solid fa-location-dot text-cyan-600 dark:text-cyan-400"></i>
+                        <span><strong>Sri Sai Ram Engineering College</strong> (Autonomous), Sai Leo Nagar, West Tambaram, Chennai</span>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Core Engineering Subjects & Skills</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Sensors & Transducers</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Digital Logic Circuits</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Analog & Digital Electronics</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Circuit Theory</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Electrical Measurements</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Embedded Systems & IoT</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">C / C++ & Python</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">MATLAB & Multisim</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Profile Summary Card -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-mono uppercase tracking-wider text-cyan-400 mb-4">Quick Profile Info</h3>
+                        <ul class="space-y-3.5 text-sm">
+                            <li class="flex items-center justify-between border-b border-slate-700/70 pb-2.5">
+                                <span class="text-slate-400">Name</span>
+                                <span class="font-semibold">SINDUJA M R</span>
+                            </li>
+                            <li class="flex items-center justify-between border-b border-slate-700/70 pb-2.5">
+                                <span class="text-slate-400">Department</span>
+                                <span class="font-semibold">EIE (2nd Year)</span>
+                            </li>
+                            <li class="flex items-center justify-between border-b border-slate-700/70 pb-2.5">
+                                <span class="text-slate-400">College</span>
+                                <span class="font-semibold text-right">Sri Sai Ram Engg. College</span>
+                            </li>
+                            <li class="flex items-center justify-between border-b border-slate-700/70 pb-2.5">
+                                <span class="text-slate-400">Instagram</span>
+                                <a href="https://www.instagram.com/sinduja_._.103/" target="_blank" rel="noopener noreferrer" class="font-mono text-pink-400 hover:underline">@sinduja_._.103</a>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-slate-400">LinkedIn</span>
+                                <a href="https://www.linkedin.com/in/sinduja-m-r-a56669389?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-medium">Connect <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-700/70 flex items-center justify-between">
+                        <span class="text-xs text-slate-400">Overall CGPA</span>
+                        <span id="summary-cgpa" class="font-mono text-2xl font-bold text-emerald-400">8.76</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Academic Marklist (Interactive Semester Table) -->
+        <section id="marklist" class="scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-file-lines text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Academic Marklist</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Semester-wise performance & course credits (Editable)</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Controls -->
+                <div class="flex items-center gap-2 no-print">
+                    <button onclick="openMarkModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+                        <i class="fa-solid fa-plus"></i> Add / Edit Subject
+                    </button>
+                    <button onclick="resetDefaultMarks()" title="Reset to Sample Data" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-500 text-xs font-medium transition-colors">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Semester Filter Tabs & Live GPA Stats -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden print-shadow-none">
+                <div class="p-4 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-900/50">
+                    <!-- Semester Tabs -->
+                    <div class="flex flex-wrap gap-2 no-print" id="semester-tabs">
+                        <button onclick="selectSemester('1')" data-sem="1" class="sem-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyan-600 text-white shadow-sm">
+                            Semester I
+                        </button>
+                        <button onclick="selectSemester('2')" data-sem="2" class="sem-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500">
+                            Semester II
+                        </button>
+                        <button onclick="selectSemester('3')" data-sem="3" class="sem-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500">
+                            Semester III (Current)
+                        </button>
+                    </div>
+
+                    <!-- SGPA & Credits Pill -->
+                    <div class="flex items-center gap-4">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono">
+                            <span class="text-slate-500 dark:text-slate-400">Credits: </span>
+                            <span id="sem-credits" class="font-bold text-slate-900 dark:text-white">0</span>
+                        </div>
+                        <div class="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono">
+                            <span class="text-emerald-700 dark:text-emerald-400">SGPA: </span>
+                            <span id="sem-sgpa" class="font-bold text-emerald-700 dark:text-emerald-300 text-sm">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 dark:border-slate-800 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50/80 dark:bg-slate-800/40">
+                                <th class="py-3.5 px-4 sm:px-6">Course Code</th>
+                                <th class="py-3.5 px-4 sm:px-6">Subject Title</th>
+                                <th class="py-3.5 px-4 text-center">Credits</th>
+                                <th class="py-3.5 px-4 text-center">Grade</th>
+                                <th class="py-3.5 px-4 text-center">Status</th>
+                                <th class="py-3.5 px-4 sm:px-6 text-right no-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marklist-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-sm">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Helper Note -->
+                <div class="px-4 sm:px-6 py-3 bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <span><i class="fa-solid fa-circle-info text-cyan-600 dark:text-cyan-400 mr-1"></i> Sample EIE curriculum grades shown. Click <strong>"Add / Edit Subject"</strong> to enter your exact Anna University / Sai Ram grades (saved automatically on your device).</span>
+                    <span class="font-mono">Scale: O(10) · A+(9) · A(8) · B+(7) · B(6)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Activities, Projects & Achievements -->
+        <section id="activities" class="scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                        <i class="fa-solid fa-trophy text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Activities & Projects</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Technical workshops, co-curricular achievements & leadership</p>
+                    </div>
+                </div>
+
+                <button onclick="openActivityModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition-colors no-print self-start sm:self-auto">
+                    <i class="fa-solid fa-plus text-cyan-400"></i> Add Activity
+                </button>
+            </div>
+
+            <!-- Activities Grid -->
+            <div id="activities-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Section 4: Social Connect Banner -->
+        <section id="connect" class="scroll-mt-24 no-print">
+            <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-cyan-950 to-slate-900 border border-slate-800 p-8 sm:p-10 text-center text-white relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl mx-auto">
+                    <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-xs mb-3">
+                        Let's Connect
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-3">Get in Touch with Sinduja M R</h2>
+                    <p class="text-slate-300 text-sm sm:text-base mb-7">
+                        Open to electronics & instrumentation internships, technical collaborations, hackathons, and student community networking.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <a href="https://www.linkedin.com/in/sinduja-m-r-a56669389?utm_source=share_via&utm_content=profile&utm_medium=member_android" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white font-semibold text-sm shadow-lg transition-transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-linkedin text-lg"></i>
+                            <span>Connect on LinkedIn</span>
+                        </a>
+                        <a href="https://www.instagram.com/sinduja_._.103/" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold text-sm transition-transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-instagram text-lg text-pink-400"></i>
+                            <span>Follow @sinduja_._.103</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 bg-white dark:bg-slate-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-800 dark:text-slate-200">SINDUJA M R</span>
+                <span>•</span>
+                <span>B.E. EIE, Sri Sai Ram Engineering College</span>
+            </div>
+            <div class="flex items-center gap-5 no-print">
+                <a href="https://www.linkedin.com/in/sinduja-m-r-a56669389?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://www.instagram.com/sinduja_._.103/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-500 transition-colors flex items-center gap-1.5">
+                    <i class="fa-brands fa-instagram"></i> @sinduja_._.103
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: Add / Edit Subject Grade -->
+    <div id="mark-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="mark-modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Add Subject Grade</h3>
+                <button onclick="closeMarkModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="mark-form" onsubmit="saveSubject(event)" class="space-y-4">
+                <input type="hidden" id="edit-sub-index" value="-1">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Semester</label>
+                        <select id="sub-sem" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm">
+                            <option value="1">Semester I</option>
+                            <option value="2">Semester II</option>
+                            <option value="3">Semester III</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Course Code</label>
+                        <input type="text" id="sub-code" required placeholder="e.g. EI3301" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm uppercase font-mono">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Subject Name</label>
+                    <input type="text" id="sub-name" required placeholder="e.g. Sensors and Transducers" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Credits</label>
+                        <input type="number" id="sub-credits" required min="1" max="6" step="0.5" value="3" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Grade</label>
+                        <select id="sub-grade" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-mono">
+                            <option value="O">O (10 pts)</option>
+                            <option value="A+">A+ (9 pts)</option>
+                            <option value="A">A (8 pts)</option>
+                            <option value="B+">B+ (7 pts)</option>
+                            <option value="B">B (6 pts)</option>
+                            <option value="C">C (5 pts)</option>
+                            <option value="U">U (Re-appear)</option>
+                            <option value="Pursuing">Pursuing</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-3">
+                    <button type="button" onclick="closeMarkModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-semibold">Save Subject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add New Activity -->
+    <div id="activity-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Add Activity / Achievement</h3>
+                <button onclick="closeActivityModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="activity-form" onsubmit="saveActivity(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Category</label>
+                    <select id="act-category" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm">
+                        <option value="Technical Project">Technical Project</option>
+                        <option value="Co-Curricular">Co-Curricular / Workshop</option>
+                        <option value="Leadership & Service">Leadership & Service</option>
+                        <option value="Achievement">Achievement / Award</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Title</label>
+                    <input type="text" id="act-title" required placeholder="e.g. Smart Sensor Monitoring System" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Date / Duration</label>
+                    <input type="text" id="act-date" required placeholder="e.g. 2025 – Present" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Description</label>
+                    <textarea id="act-desc" rows="3" required placeholder="Brief summary of your contribution and learnings..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-3">
+                    <button type="button" onclick="closeActivityModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-medium">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-semibold">Add Activity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- Grade Point Mapping ---
+        const gradePoints = {
+            'O': 10,
+            'A+': 9,
+            'A': 8,
+            'B+': 7,
+            'B': 6,
+            'C': 5,
+            'U': 0
+        };
+
+        // --- Default Curriculum Data (B.E. EIE - Anna University / Sri Sai Ram) ---
+        const defaultMarks = {
+            '1': [
+                { code: 'MA3151', name: 'Matrices and Calculus', credits: 4, grade: 'A+' },
+                { code: 'PH3151', name: 'Engineering Physics', credits: 3, grade: 'A+' },
+                { code: 'CY3151', name: 'Engineering Chemistry', credits: 3, grade: 'A' },
+                { code: 'GE3151', name: 'Problem Solving and Python Programming', credits: 3, grade: 'O' },
+                { code: 'HS3152', name: 'Professional English - I', credits: 3, grade: 'A+' },
+                { code: 'GE3171', name: 'Python Programming Laboratory', credits: 2, grade: 'O' }
+            ],
+            '2': [
+                { code: 'MA3251', name: 'Statistics and Numerical Methods', credits: 4, grade: 'A' },
+                { code: 'PH3254', name: 'Physics for Electronics Engineering', credits: 3, grade: 'A+' },
+                { code: 'BE3254', name: 'Basic Electrical and Instrumentation Engineering', credits: 3, grade: 'O' },
+                { code: 'GE3251', name: 'Engineering Graphics', credits: 4, grade: 'A+' },
+                { code: 'EE3251', name: 'Circuit Analysis', credits: 4, grade: 'A' },
+                { code: 'EE3271', name: 'Circuits and Devices Laboratory', credits: 2, grade: 'O' }
+            ],
+            '3': [
+                { code: 'MA3351', name: 'Transforms and Partial Differential Equations', credits: 4, grade: 'Pursuing' },
+                { code: 'EI3351', name: 'Digital Logic Circuits', credits: 4, grade: 'Pursuing' },
+                { code: 'EI3352', name: 'Electronic Devices and Circuits', credits: 3, grade: 'Pursuing' },
+                { code: 'EI3353', name: 'Electrical Measurements and Instruments', credits: 3, grade: 'Pursuing' },
+                { code: 'EI3301', name: 'Sensors and Transducers', credits: 3, grade: 'Pursuing' },
+                { code: 'EI3361', name: 'Sensors and Measurements Laboratory', credits: 2, grade: 'Pursuing' }
+            ]
+        };
+
+        // --- Default Activities Data ---
+        const defaultActivities = [
+            {
+                category: 'Technical Project',
+                icon: 'fa-microchip',
+                color: 'cyan',
+                title: 'Sensor-Based Smart Monitoring Prototype',
+                date: '2025 – Present',
+                desc: 'Designing and calibrating temperature, humidity, and industrial process transducers interfaced with microcontrollers for real-time data acquisition.'
+            },
+            {
+                category: 'Co-Curricular',
+                icon: 'fa-bolt',
+                color: 'emerald',
+                title: 'Department Technical Symposium & IEEE Workshops',
+                date: '2024 – 2025',
+                desc: 'Active participant in circuit debugging events, PCB design sessions, and industrial automation seminars hosted at Sri Sai Ram Engineering College.'
+            },
+            {
+                category: 'Leadership & Service',
+                icon: 'fa-seedling',
+                color: 'amber',
+                title: 'SDG Awareness & Community Outreach Initiatives',
+                date: '2024 – Present',
+                desc: 'Engaged in student-led sustainability drives, rural technology exposure programs, and collaborative peer learning activities.'
+            },
+            {
+                category: 'Academic Lab Excellence',
+                icon: 'fa-wave-square',
+                color: 'purple',
+                title: 'Circuit Simulation & Embedded C Programming',
+                date: '2nd Year B.E. EIE',
+                desc: 'Hands-on experience simulating analog/digital circuits and writing structured C/Python programs for instrumentation analysis.'
+            }
+        ];
+
+        // --- State Initialization ---
+        let currentSem = '1';
+        let marksData = JSON.parse(localStorage.getItem('sinduja_marks_v1')) || JSON.parse(JSON.stringify(defaultMarks));
+        let activitiesData = JSON.parse(localStorage.getItem('sinduja_activities_v1')) || JSON.parse(JSON.stringify(defaultActivities));
+
+        // --- Theme Handling ---
+        function initTheme() {
+            const savedTheme = localStorage.getItem('sinduja_theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-amber-400';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-moon';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('sinduja_theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+        }
+
+        // --- Toast Notification ---
+        let toastTimeout;
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-message').textContent = msg;
+            icon.className = isError ? 'fa-solid fa-circle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-emerald-400';
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- Share / Copy Profile Link ---
+        function shareProfile() {
+            const shareText = `SINDUJA M R - 2nd Year B.E. Electronics & Instrumentation Engineering, Sri Sai Ram Engineering College\nLinkedIn: https://www.linkedin.com/in/sinduja-m-r-a56669389\nInstagram: @sinduja_._.103`;
+            
+            const tempInput = document.createElement('textarea');
+            tempInput.value = window.location.href.startsWith('http') ? window.location.href : shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Profile details & link copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically', true);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // --- Marklist Calculation & Rendering ---
+        function calculateSGPA(subjects) {
+            let totalCredits = 0;
+            let earnedPoints = 0;
+            let gradedCredits = 0;
+
+            subjects.forEach(sub => {
+                const cred = parseFloat(sub.credits) || 0;
+                totalCredits += cred;
+                if (gradePoints.hasOwnProperty(sub.grade)) {
+                    gradedCredits += cred;
+                    earnedPoints += cred * gradePoints[sub.grade];
+                }
+            });
+
+            const sgpa = gradedCredits > 0 ? (earnedPoints / gradedCredits).toFixed(2) : 'In Progress';
+            return { totalCredits, sgpa, earnedPoints, gradedCredits };
+        }
+
+        function updateOverallCGPA() {
+            let allPoints = 0;
+            let allGradedCredits = 0;
+            Object.values(marksData).forEach(semList => {
+                const res = calculateSGPA(semList);
+                allPoints += res.earnedPoints;
+                allGradedCredits += res.gradedCredits;
+            });
+            const cgpa = allGradedCredits > 0 ? (allPoints / allGradedCredits).toFixed(2) : 'N/A';
+            document.getElementById('summary-cgpa').textContent = cgpa;
+        }
+
+        function selectSemester(sem) {
+            currentSem = sem;
+            document.querySelectorAll('.sem-tab').forEach(btn => {
+                if (btn.dataset.sem === sem) {
+                    btn.className = 'sem-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyan-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'sem-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500';
+                }
+            });
+            renderMarklist();
+        }
+
+        function renderMarklist() {
+            const tbody = document.getElementById('marklist-tbody');
+            const list = marksData[currentSem] || [];
+            const stats = calculateSGPA(list);
+
+            document.getElementById('sem-credits').textContent = stats.totalCredits;
+            document.getElementById('sem-sgpa').textContent = stats.sgpa;
+            updateOverallCGPA();
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 text-sm">
+                            No subjects recorded for this semester yet. Click "+ Add / Edit Subject" to add courses.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map((sub, idx) => {
+                const isPursuing = sub.grade === 'Pursuing';
+                const isFail = sub.grade === 'U';
+                
+                let badgeClass = 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20';
+                let statusText = 'Passed';
+                if (isPursuing) {
+                    badgeClass = 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/20';
+                    statusText = 'Ongoing';
+                } else if (isFail) {
+                    badgeClass = 'bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/20';
+                    statusText = 'Re-appear';
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                        <td class="py-3.5 px-4 sm:px-6 font-mono text-xs font-semibold text-cyan-700 dark:text-cyan-400 whitespace-nowrap">${sub.code}</td>
+                        <td class="py-3.5 px-4 sm:px-6 font-medium text-slate-800 dark:text-slate-200">${sub.name}</td>
+                        <td class="py-3.5 px-4 text-center font-mono text-slate-600 dark:text-slate-400">${sub.credits}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <span class="inline-block min-w-[2.5rem] px-2 py-0.5 rounded-md font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white">
+                                ${sub.grade}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${badgeClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap no-print">
+                            <button onclick="editSubject(${idx})" title="Edit Subject" class="p-1.5 text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="deleteSubject(${idx})" title="Delete Subject" class="p-1.5 text-slate-400 hover:text-rose-500 transition-colors ml-1">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // --- Mark Modal Handlers ---
+        function openMarkModal(editIndex = -1) {
+            const modal = document.getElementById('mark-modal');
+            document.getElementById('edit-sub-index').value = editIndex;
+            document.getElementById('sub-sem').value = currentSem;
+
+            if (editIndex >= 0) {
+                const item = marksData[currentSem][editIndex];
+                document.getElementById('mark-modal-title').textContent = 'Edit Subject Grade';
+                document.getElementById('sub-code').value = item.code;
+                document.getElementById('sub-name').value = item.name;
+                document.getElementById('sub-credits').value = item.credits;
+                document.getElementById('sub-grade').value = item.grade;
+            } else {
+                document.getElementById('mark-modal-title').textContent = 'Add Subject Grade';
+                document.getElementById('mark-form').reset();
+                document.getElementById('sub-sem').value = currentSem;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMarkModal() {
+            const modal = document.getElementById('mark-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function editSubject(idx) {
+            openMarkModal(idx);
+        }
+
+        function deleteSubject(idx) {
+            marksData[currentSem].splice(idx, 1);
+            localStorage.setItem('sinduja_marks_v1', JSON.stringify(marksData));
+            renderMarklist();
+            showToast('Subject removed from marklist');
+        }
+
+        function saveSubject(e) {
+            e.preventDefault();
+            const editIdx = parseInt(document.getElementById('edit-sub-index').value);
+            const targetSem = document.getElementById('sub-sem').value;
+            const newEntry = {
+                code: document.getElementById('sub-code').value.trim().toUpperCase(),
+                name: document.getElementById('sub-name').value.trim(),
+                credits: parseFloat(document.getElementById('sub-credits').value),
+                grade: document.getElementById('sub-grade').value
+            };
+
+            if (!marksData[targetSem]) marksData[targetSem] = [];
+
+            if (editIdx >= 0 && targetSem === currentSem) {
+                marksData[targetSem][editIdx] = newEntry;
+                showToast('Subject grade updated!');
+            } else {
+                if (editIdx >= 0) marksData[currentSem].splice(editIdx, 1);
+                marksData[targetSem].push(newEntry);
+                showToast('New subject added to marklist!');
+            }
+
+            localStorage.setItem('sinduja_marks_v1', JSON.stringify(marksData));
+            closeMarkModal();
+            selectSemester(targetSem);
+        }
+
+        function resetDefaultMarks() {
+            marksData = JSON.parse(JSON.stringify(defaultMarks));
+            localStorage.setItem('sinduja_marks_v1', JSON.stringify(marksData));
+            renderMarklist();
+            showToast('Marklist reset to default sample courses');
+        }
+
+        // --- Activities Rendering & Modal ---
+        function renderActivities() {
+            const grid = document.getElementById('activities-grid');
+            grid.innerHTML = activitiesData.map((act, idx) => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-cyan-500/40 transition-all flex flex-col justify-between group print-shadow-none">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-medium">
+                                <i class="fa-solid ${act.icon || 'fa-star'}"></i>
+                                ${act.category}
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono text-slate-400">${act.date}</span>
+                                <button onclick="deleteActivity(${idx})" title="Remove Activity" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-rose-500 transition-opacity no-print">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${act.title}</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${act.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openActivityModal() {
+            document.getElementById('activity-form').reset();
+            const modal = document.getElementById('activity-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeActivityModal() {
+            const modal = document.getElementById('activity-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveActivity(e) {
+            e.preventDefault();
+            const cat = document.getElementById('act-category').value;
+            const iconMap = {
+                'Technical Project': 'fa-microchip',
+                'Co-Curricular': 'fa-bolt',
+                'Leadership & Service': 'fa-seedling',
+                'Achievement': 'fa-trophy'
+            };
+
+            activitiesData.unshift({
+                category: cat,
+                icon: iconMap[cat] || 'fa-star',
+                title: document.getElementById('act-title').value.trim(),
+                date: document.getElementById('act-date').value.trim(),
+                desc: document.getElementById('act-desc').value.trim()
+            });
+
+            localStorage.setItem('sinduja_activities_v1', JSON.stringify(activitiesData));
+            closeActivityModal();
+            renderActivities();
+            showToast('Activity added to your portfolio!');
+        }
+
+        function deleteActivity(idx) {
+            activitiesData.splice(idx, 1);
+            localStorage.setItem('sinduja_activities_v1', JSON.stringify(activitiesData));
+            renderActivities();
+            showToast('Activity removed');
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderMarklist();
+            renderActivities();
+        });
+    </script>
+</body>
+</html>
